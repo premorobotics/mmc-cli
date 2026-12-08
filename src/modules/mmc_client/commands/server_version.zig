@@ -34,7 +34,7 @@ pub fn impl(io: std.Io, gpa: std.mem.Allocator, _: [][]const u8) !void {
     const version = server.version orelse return error.InvalidResponse;
     const name = server.name;
     std.log.info(
-        "{s} server version: {d}.{d}.{d}\n",
+        "{s} server version: {d}.{d}.{d}",
         .{ name, version.major, version.minor, version.patch },
     );
 }

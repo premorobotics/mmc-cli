@@ -742,12 +742,12 @@ pub fn execute(gpa: std.mem.Allocator, io: std.Io) !void {
                 if (!parsed.executable.groupable) {
                     return error.UngroupableCommand;
                 }
-                std.log.info("Grouping command: {s}\n", .{trimmed});
+                std.log.info("Grouping command: {s}", .{trimmed});
                 try group.pushBack(gpa, parsed);
             }
         } else {
             defer parsed.deinit(gpa);
-            std.log.info("Running command: {s}\n", .{trimmed});
+            std.log.info("Running command: {s}", .{trimmed});
             try parsed.executable.execute(io, gpa, parsed.params);
         }
     }
@@ -769,7 +769,7 @@ fn endGroup(io: std.Io, gpa: std.mem.Allocator, _: [][]const u8) !void {
 fn echo(_: std.Io, _: std.mem.Allocator, params: [][]const u8) !void {
     if (params.len == 0) return;
 
-    std.log.info("{s}\n", .{params[0]});
+    std.log.info("{s}", .{params[0]});
 }
 
 fn help(_: std.Io, _: std.mem.Allocator, params: [][]const u8) !void {
@@ -803,7 +803,7 @@ fn help(_: std.Io, _: std.mem.Allocator, params: [][]const u8) !void {
             )).len;
         }
         if (std.ascii.eqlIgnoreCase(command.name, params[0]))
-            std.log.info("\n\n{s}{s}:\n{s}{s}\n{s}\n{s}{s}\n\n", .{
+            std.log.info("{s}{s}:\n{s}{s}\n{s}\n{s}{s}", .{
                 command.name,
                 params_buffer[0..params_len],
                 "====================================",
@@ -813,11 +813,11 @@ fn help(_: std.Io, _: std.mem.Allocator, params: [][]const u8) !void {
                 "====================================",
             })
         else {
-            std.log.warn("{s} is deprecated. Use {s}.\n", .{
+            std.log.warn("{s} is deprecated. Use {s}.", .{
                 command_buf[0..params[0].len],
                 command.name,
             });
-            std.log.info("\n\n{s}{s}:\n{s}{s}\n{s}\n{s}{s}\n\n", .{
+            std.log.info("{s}{s}:\n{s}{s}\n{s}\n{s}{s}", .{
                 command.name,
                 params_buffer[0..params_len],
                 "====================================",
@@ -853,7 +853,7 @@ fn help(_: std.Io, _: std.mem.Allocator, params: [][]const u8) !void {
 
 fn version(_: std.Io, _: std.mem.Allocator, _: [][]const u8) !void {
     // TODO: Figure out better way to get version from `build.zig.zon`.
-    std.log.info("CLI Version: {s}\n", .{build.version});
+    std.log.info("CLI Version: {s}", .{build.version});
 }
 
 fn set(_: std.Io, _: std.mem.Allocator, params: [][]const u8) !void {
@@ -895,7 +895,7 @@ fn set(_: std.Io, _: std.mem.Allocator, params: [][]const u8) !void {
         if (std.mem.indexOfScalar(u8, result, ' ') != null)
             return error.InvalidParameter;
     }
-    std.log.info("Variable '{s}': {s}\n", .{ name, result });
+    std.log.info("Variable '{s}': {s}", .{ name, result });
     try variables.put(name, result);
 }
 
@@ -1147,7 +1147,7 @@ test "calc" {
 
 fn get(_: std.Io, _: std.mem.Allocator, params: [][]const u8) !void {
     if (variables.get(params[0])) |value| {
-        std.log.info("Variable '{s}': {s}\n", .{
+        std.log.info("Variable '{s}': {s}", .{
             params[0],
             value,
         });
@@ -1158,7 +1158,7 @@ fn remove(_: std.Io, _: std.mem.Allocator, params: [][]const u8) !void {
     if (std.ascii.isDigit(params[0][0])) {
         return error.InvalidParameter;
     } else if (variables.get(params[0])) |value| {
-        std.log.info("Remove variable '{s}': {s}\n", .{
+        std.log.info("Remove variable '{s}': {s}", .{
             params[0],
             value,
         });
@@ -1169,7 +1169,7 @@ fn remove(_: std.Io, _: std.mem.Allocator, params: [][]const u8) !void {
 fn printVariables(_: std.Io, _: std.mem.Allocator, _: [][]const u8) !void {
     var variables_it = variables.iterator();
     while (variables_it.next()) |entry| {
-        std.log.info("\t{s}: {s}\n", .{ entry.key_ptr.*, entry.value_ptr.* });
+        std.log.info("\t{s}: {s}", .{ entry.key_ptr.*, entry.value_ptr.* });
     }
 }
 
@@ -1227,7 +1227,7 @@ fn timerRead(io: std.Io, _: std.mem.Allocator, _: [][]const u8) !void {
     var timer_value: f64 = @floatFromInt(duration.toMicroseconds());
     timer_value = timer_value / std.time.us_per_s;
     // Only print to microsecond precision.
-    std.log.info("Elapsed time in seconds: {d:.6}\n", .{timer_value});
+    std.log.info("Elapsed time in seconds: {d:.6}", .{timer_value});
 }
 
 fn file(io: std.Io, _: std.mem.Allocator, params: [][]const u8) !void {
