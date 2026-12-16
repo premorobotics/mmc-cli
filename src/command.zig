@@ -766,10 +766,11 @@ fn endGroup(io: std.Io, gpa: std.mem.Allocator, _: [][]const u8) !void {
     try mmc_client.commands.group.impl(io, gpa);
 }
 
-fn echo(_: std.Io, _: std.mem.Allocator, params: [][]const u8) !void {
+fn echo(io: std.Io, _: std.mem.Allocator, params: [][]const u8) !void {
     if (params.len == 0) return;
 
-    std.log.info("{s}", .{params[0]});
+    var stdout = std.Io.File.stdout().writerStreaming(io, &.{});
+    try stdout.interface.print("{s}\n", .{params[0]});
 }
 
 fn help(_: std.Io, _: std.mem.Allocator, params: [][]const u8) !void {
